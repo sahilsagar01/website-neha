@@ -1,0 +1,306 @@
+[
+  {
+    "id": "siemens-3rt2015",
+    "name": "Siemens 3RT2015 Contactor",
+    "brand": "Siemens",
+    "category": "Contactors & Relays",
+    "sku": "3RT2015-1AB01",
+    "price": "₹1,250",
+    "image": "/products/siemens-contactor.svg",
+    "description": "Siemens 3RT2015 AC contactor for switching motors up to 3kW at 400V. Suitable for direct-on-line starting of three-phase motors. Features screw terminals and auxiliary contact block.",
+    "specs": {
+      "Rated Current": "7A",
+      "Voltage": "24V AC",
+      "Power": "3kW at 400V",
+      "Poles": "3",
+      "Auxiliary Contacts": "1NO + 1NC"
+    },
+    "inStock": true,
+    "tags": ["contactor", "motor starter", "siemens", "3RT"]
+  },
+  {
+    "id": "siemens-5sl6-breaker",
+    "name": "Siemens 5SL6 MCB 32A",
+    "brand": "Siemens",
+    "category": "Circuit Breakers",
+    "sku": "5SL6232-7",
+    "price": "₹890",
+    "image": "/products/siemens-breaker.svg",
+    "description": "Siemens 5SL6 miniature circuit breaker, 32A, 2-pole, C-curve. Provides reliable overload and short-circuit protection for residential and commercial installations.",
+    "specs": {
+      "Rated Current": "32A",
+      "Poles": "2",
+      "Curve": "C",
+      "Breaking Capacity": "6kA",
+      "Voltage": "230/400V AC"
+    },
+    "inStock": true,
+    "tags": ["MCB", "circuit breaker", "siemens", "5SL6"]
+  },
+  {
+    "id": "siemens-s7-1200",
+    "name": "Siemens SIMATIC S7-1200 PLC",
+    "brand": "Siemens",
+    "category": "Automation & PLCs",
+    "sku": "6ES7214-1AG40-0XB0",
+    "price": "₹28,500",
+    "image": "/products/siemens-plc.svg",
+    "description": "Siemens SIMATIC S7-1200 CPU 1214C compact PLC with 14 digital inputs, 10 digital outputs, and 2 analog inputs. Ideal for small to medium automation tasks.",
+    "specs": {
+      "Digital Inputs": "14",
+      "Digital Outputs": "10",
+      "Analog Inputs": "2",
+      "Memory": "100KB",
+      "Communication": "PROFINET"
+    },
+    "inStock": true,
+    "tags": ["PLC", "automation", "siemens", "S7-1200"]
+  },
+  {
+    "id": "siemens-3rq-relay",
+    "name": "Siemens 3RQ3 Coupling Relay",
+    "brand": "Siemens",
+    "category": "Contactors & Relays",
+    "sku": "3RQ3000-1AB00",
+    "price": "₹650",
+    "image": "/products/siemens-relay.svg",
+    "description": "Siemens 3RQ3 coupling relay for signal isolation and amplification. Plug-in design with LED status indicator. Suitable for PLC output coupling.",
+    "specs": {
+      "Coil Voltage": "24V AC/DC",
+      "Contacts": "1CO",
+      "Rated Current": "6A",
+      "Mounting": "DIN Rail",
+      "LED Indicator": "Yes"
+    },
+    "inStock": true,
+    "tags": ["relay", "coupling relay", "siemens", "3RQ"]
+  },
+  {
+    "id": "lapp-olflex-110",
+    "name": "LAPP ÖLFLEX CLASSIC 110 Cable",
+    "brand": "LAPP",
+    "category": "Cables & Wires",
+    "sku": "1119305",
+    "price": "₹185/m",
+    "image": "/products/lapp-cable.svg",
+    "description": "LAPP ÖLFLEX CLASSIC 110 flexible control cable, 5G1.5mm². Oil-resistant PVC outer sheath. Suitable for fixed and flexible installation in dry and damp environments.",
+    "specs": {
+      "Cores": "5G",
+      "Cross Section": "1.5mm²",
+      "Voltage Rating": "300/500V",
+      "Temperature Range": "-5°C to +70°C",
+      "Standard": "IEC 60227"
+    },
+    "inStock": true,
+    "tags": ["cable", "control cable", "LAPP", "ÖLFLEX"]
+  },
+  {
+    "id": "lapp-skintop-gland",
+    "name": "LAPP SKINTOP Cable Gland M20",
+    "brand": "LAPP",
+    "category": "Cable Management",
+    "sku": "53112060",
+    "price": "₹95",
+    "image": "/products/lapp-gland.svg",
+    "description": "LAPP SKINTOP ST-M20 nickel-plated brass cable gland with high clamping range. IP68 rated, suitable for industrial enclosures and control panels.",
+    "specs": {
+      "Thread": "M20 x 1.5",
+      "Cable Range": "7–13mm",
+      "Material": "Nickel-plated Brass",
+      "IP Rating": "IP68",
+      "Temperature": "-40°C to +100°C"
+    },
+    "inStock": true,
+    "tags": ["cable gland", "LAPP", "SKINTOP", "M20"]
+  },
+  {
+    "id": "lapp-epic-connector",
+    "name": "LAPP EPIC H-B 10 Connector",
+    "brand": "LAPP",
+    "category": "Connectors",
+    "sku": "10420000",
+    "price": "₹420",
+    "image": "/products/lapp-connector.svg",
+    "description": "LAPP EPIC H-B 10 industrial rectangular connector, 10-pin, male insert. Robust housing for harsh industrial environments. Easy assembly with screw terminals.",
+    "specs": {
+      "Pins": "10",
+      "Gender": "Male",
+      "Voltage": "250V",
+      "Current": "10A",
+      "IP Rating": "IP65"
+    },
+    "inStock": false,
+    "tags": ["connector", "LAPP", "EPIC", "industrial"]
+  },
+  {
+    "id": "wago-221-412",
+    "name": "WAGO 221-412 Lever Connector 2-Wire",
+    "brand": "WAGO",
+    "category": "Terminal Blocks",
+    "sku": "221-412",
+    "price": "₹28",
+    "image": "/products/wago-connector.svg",
+    "description": "WAGO 221-412 LEVER-NUTS 2-conductor compact splicing connector. Tool-free connection for solid, stranded, and fine-stranded conductors. Transparent housing for visual inspection.",
+    "specs": {
+      "Conductors": "2",
+      "Cross Section": "0.2–4mm²",
+      "Voltage": "450V",
+      "Current": "32A",
+      "Color": "Transparent"
+    },
+    "inStock": true,
+    "tags": ["connector", "WAGO", "lever nut", "splicing"]
+  },
+  {
+    "id": "wago-280-terminal",
+    "name": "WAGO 280 Series Terminal Block",
+    "brand": "WAGO",
+    "category": "Terminal Blocks",
+    "sku": "280-101",
+    "price": "₹45",
+    "image": "/products/wago-terminal.svg",
+    "description": "WAGO 280 series DIN rail terminal block with spring-clamp connection. Grey, 2.5mm² cross section. Suitable for control panel wiring.",
+    "specs": {
+      "Cross Section": "2.5mm²",
+      "Voltage": "800V",
+      "Current": "24A",
+      "Mounting": "DIN Rail 35mm",
+      "Color": "Grey"
+    },
+    "inStock": true,
+    "tags": ["terminal block", "WAGO", "DIN rail", "spring clamp"]
+  },
+  {
+    "id": "omron-e2b-sensor",
+    "name": "Omron E2B Proximity Sensor M12",
+    "brand": "Omron",
+    "category": "Sensors & Switches",
+    "sku": "E2B-M12KS04-WP-B1",
+    "price": "₹1,850",
+    "image": "/products/omron-sensor.svg",
+    "description": "Omron E2B inductive proximity sensor, M12 cylindrical, 4mm sensing distance, NPN NO output. IP67 rated, suitable for metal detection in automation lines.",
+    "specs": {
+      "Sensing Distance": "4mm",
+      "Output": "NPN NO",
+      "Supply Voltage": "12–24V DC",
+      "IP Rating": "IP67",
+      "Connection": "Pre-wired 2m"
+    },
+    "inStock": true,
+    "tags": ["sensor", "proximity sensor", "Omron", "E2B"]
+  },
+  {
+    "id": "omron-g9sa-relay",
+    "name": "Omron G9SA Safety Relay",
+    "brand": "Omron",
+    "category": "Contactors & Relays",
+    "sku": "G9SA-321-T075",
+    "price": "₹4,200",
+    "image": "/products/omron-relay.svg",
+    "description": "Omron G9SA safety relay unit for emergency stop and safety gate monitoring. 3 safety outputs, 1 auxiliary output. Category 4 / PLe compliant.",
+    "specs": {
+      "Safety Outputs": "3 NO",
+      "Auxiliary Output": "1 NC",
+      "Supply Voltage": "24V DC",
+      "Safety Category": "Cat. 4 / PLe",
+      "Response Time": "≤20ms"
+    },
+    "inStock": true,
+    "tags": ["safety relay", "Omron", "G9SA", "emergency stop"]
+  },
+  {
+    "id": "cs-c60n-mcb",
+    "name": "C&S C60N MCB 32A Single Pole",
+    "brand": "C&S Electricals",
+    "category": "Circuit Breakers",
+    "sku": "C60N-1P-32C",
+    "price": "₹320",
+    "image": "/products/cs-mcb.svg",
+    "description": "C&S C60N miniature circuit breaker, 32A, 1-pole, C-curve. Provides protection against overload and short circuit. Suitable for residential and light commercial use.",
+    "specs": {
+      "Rated Current": "32A",
+      "Poles": "1",
+      "Curve": "C",
+      "Breaking Capacity": "6kA",
+      "Standard": "IS/IEC 60898"
+    },
+    "inStock": true,
+    "tags": ["MCB", "circuit breaker", "C&S", "C60N"]
+  },
+  {
+    "id": "cs-c100n-mccb",
+    "name": "C&S C100N MCCB 100A 3-Pole",
+    "brand": "C&S Electricals",
+    "category": "Circuit Breakers",
+    "sku": "C100N-3P-100",
+    "price": "₹3,800",
+    "image": "/products/cs-mccb.svg",
+    "description": "C&S C100N moulded case circuit breaker, 100A, 3-pole. Thermal-magnetic trip unit for overload and short-circuit protection. Suitable for industrial distribution boards.",
+    "specs": {
+      "Rated Current": "100A",
+      "Poles": "3",
+      "Breaking Capacity": "25kA",
+      "Voltage": "415V AC",
+      "Standard": "IS/IEC 60947-2"
+    },
+    "inStock": true,
+    "tags": ["MCCB", "circuit breaker", "C&S", "C100N"]
+  },
+  {
+    "id": "connectwell-cts4",
+    "name": "Connectwell CTS4 Terminal Block",
+    "brand": "Connectwell",
+    "category": "Terminal Blocks",
+    "sku": "CTS4",
+    "price": "₹22",
+    "image": "/products/connectwell-terminal.svg",
+    "description": "Connectwell CTS4 screw-type terminal block, 4mm² cross section, grey. DIN rail mountable. Suitable for control panel and industrial wiring applications.",
+    "specs": {
+      "Cross Section": "4mm²",
+      "Voltage": "800V",
+      "Current": "32A",
+      "Mounting": "DIN Rail 35mm",
+      "Color": "Grey"
+    },
+    "inStock": true,
+    "tags": ["terminal block", "Connectwell", "CTS4", "DIN rail"]
+  },
+  {
+    "id": "elmeasure-lg-energy",
+    "name": "Elmeasure LG Energy Meter",
+    "brand": "Elmeasure",
+    "category": "Meters & Measurement",
+    "sku": "LG-ELM-3P4W",
+    "price": "₹5,500",
+    "image": "/products/elmeasure-meter.svg",
+    "description": "Elmeasure LG series three-phase four-wire energy meter with RS485 Modbus communication. Measures kWh, kVAh, kVArh, power factor, voltage, and current.",
+    "specs": {
+      "Type": "3-Phase 4-Wire",
+      "Communication": "RS485 Modbus RTU",
+      "Display": "LCD",
+      "Accuracy": "Class 1",
+      "Voltage": "415V AC"
+    },
+    "inStock": true,
+    "tags": ["energy meter", "Elmeasure", "Modbus", "3-phase"]
+  },
+  {
+    "id": "obo-kk-trunking",
+    "name": "OBO Bettermann KK Cable Trunking 60x40",
+    "brand": "OBO Bettermann",
+    "category": "Cable Management",
+    "sku": "KK-60X40-RW",
+    "price": "₹185/m",
+    "image": "/products/obo-trunking.svg",
+    "description": "OBO Bettermann KK series cable trunking, 60x40mm, pure white. Snap-on lid for easy cable installation. Suitable for surface mounting in offices and control panels.",
+    "specs": {
+      "Dimensions": "60 x 40mm",
+      "Material": "PVC",
+      "Color": "Pure White RAL 9010",
+      "Length": "2m per piece",
+      "IP Rating": "IP40"
+    },
+    "inStock": true,
+    "tags": ["cable trunking", "OBO Bettermann", "KK", "cable management"]
+  }
+]
