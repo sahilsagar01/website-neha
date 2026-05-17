@@ -1,34 +1,52 @@
 "use client";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
+import emailjs from "@emailjs/browser";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const SERVICE_ID = "service_iwjnlbk";
+const TEMPLATE_ID = "template_9j3elbe";
+const PUBLIC_KEY = "WdhUke1JK1F8dHKY4";
+
 function ContactForm() {
   const ref = useRef<HTMLDivElement>(null);
-  const searchParams = useSearchParams();
-  const sent = searchParams.get("sent") === "true";
+  const formRef = useRef<HTMLFormElement>(null);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo(el, { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out",
+      gsap.fromTo(el, { opacity: 0, x: 50 }, {
+        opacity: 1, x: 0, duration: 0.8, ease: "power3.out",
         scrollTrigger: { trigger: el, start: "top 88%" },
       });
     }, el);
     return () => ctx.revert();
   }, []);
 
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!formRef.current) return;
+    setStatus("sending");
+    try {
+      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, PUBLIC_KEY);
+      setStatus("sent");
+      formRef.current.reset();
+    } catch {
+      setStatus("error");
+    }
+  }
+
   return (
     <div ref={ref}>
       <span className="text-[#0B9E82] font-semibold text-sm uppercase tracking-widest">Send a Message</span>
       <h2 className="text-2xl font-extrabold text-[#232323] mt-2 mb-6">Product Enquiry Form</h2>
 
-      {sent ? (
+      {status === "sent" ? (
         <div className="bg-green-50 border border-green-200 rounded-2xl p-8 text-center">
           <div className="text-5xl mb-4">✅</div>
           <h3 className="text-xl font-extrabold text-green-800 mb-2">Enquiry Sent Successfully!</h3>
@@ -40,18 +58,13 @@ function ContactForm() {
             <Link href="/products" className="bg-[#0B9E82] text-white font-bold px-6 py-2.5 rounded-full hover:bg-[#364B45] transition-colors text-sm">
               Browse Products
             </Link>
-            <Link href="/contact" className="border border-gray-300 text-gray-600 font-bold px-6 py-2.5 rounded-full hover:border-[#0B9E82] hover:text-[#0B9E82] transition-colors text-sm">
+            <button onClick={() => setStatus("idle")} className="border border-gray-300 text-gray-600 font-bold px-6 py-2.5 rounded-full hover:border-[#0B9E82] hover:text-[#0B9E82] transition-colors text-sm">
               Send Another
-            </Link>
+            </button>
           </div>
         </div>
       ) : (
-        <form action="https://formsubmit.co/sales@regencyelectricals.com" method="POST" className="space-y-4">
-          <input type="hidden" name="_subject" value="New Enquiry from Regency Electricals Website" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_next" value={typeof window !== "undefined" ? `${window.location.origin}/contact?sent=true` : "/contact?sent=true"} />
-          <input type="hidden" name="_template" value="table" />
-
+        <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="text-sm font-semibold text-gray-700 block mb-1">Full Name *</label>
@@ -99,13 +112,37 @@ function ContactForm() {
               className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#0B9E82] resize-none" />
           </div>
 
-          <button type="submit" className="w-full bg-[#0B9E82] text-white font-bold py-3 rounded-full hover:bg-[#364B45] transition-colors">
-            Send Enquiry
+          {status === "error" && (
+            <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+              <p className="text-red-600 text-sm font-semibold mb-1">Failed to send — please try one of these:</p>
+              <ul className="text-sm text-red-500 space-y-1">
+                <li>→ Click <strong>Send Enquiry</strong> again to retry</li>
+                <li>→ Email us directly at{" "}
+                  <a href="mailto:sales@regencyelectricals.com" className="underline font-semibold">
+                    sales@regencyelectricals.com
+                  </a>
+                </li>
+                <li>→ Call us on <strong>080 4123 03616</strong></li>
+              </ul>
+            </div>
+          )}
+
+          <button type="submit" disabled={status === "sending"}
+            className="w-full bg-[#0B9E82] text-white font-bold py-3 rounded-full hover:bg-[#364B45] transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+            {status === "sending" ? (
+              <>
+                <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+                </svg>
+                Sending...
+              </>
+            ) : "Send Enquiry"}
           </button>
         </form>
       )}
 
-      {!sent && (
+      {status === "idle" && (
         <p className="text-xs text-gray-400 mt-3 text-center">
           We typically respond within 1 business day.{" "}
           <Link href="/products" className="text-[#0B9E82] hover:underline">Browse products</Link> while you wait.
@@ -122,7 +159,8 @@ function ContactInfo() {
     const el = ref.current;
     if (!el) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo(el, { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out",
+      gsap.fromTo(el, { opacity: 0, x: -50 }, {
+        opacity: 1, x: 0, duration: 0.8, ease: "power3.out",
         scrollTrigger: { trigger: el, start: "top 88%" },
       });
     }, el);
@@ -217,9 +255,7 @@ export default function ContactPage() {
       <section className="py-16 px-4 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
           <ContactInfo />
-          <Suspense fallback={<div className="animate-pulse bg-gray-100 rounded-2xl h-96" />}>
-            <ContactForm />
-          </Suspense>
+          <ContactForm />
         </div>
       </section>
     </main>
