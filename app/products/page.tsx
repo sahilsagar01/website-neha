@@ -1,13 +1,19 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import products from "@/data/products.json";
 import ProductCard from "../components/ProductCard";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const allCategories = ["All", ...Array.from(new Set(products.map((p) => p.category)))];
 
 export default function ProductsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
+  const headerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const filtered = useMemo(() => {
     return products.filter((p) => {
@@ -21,11 +27,35 @@ export default function ProductsPage() {
     });
   }, [activeCategory, search]);
 
+  // Header entrance
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(el.children, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.12, ease: "power3.out" });
+    }, el);
+    return () => ctx.revert();
+  }, []);
+
+  // Animate grid cards whenever filtered changes
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el.querySelectorAll(".product-card-wrap"),
+        { opacity: 0, y: 30, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.45, stagger: 0.07, ease: "power3.out" }
+      );
+    }, el);
+    return () => ctx.revert();
+  }, [filtered]);
+
   return (
     <main>
       {/* Page header */}
       <section className="bg-gradient-to-r from-[#1a2e28] to-[#364B45] text-white py-14 px-4">
-        <div className="max-w-7xl mx-auto">
+        <div ref={headerRef} className="max-w-7xl mx-auto">
           <span className="text-[#0B9E82] font-semibold text-sm uppercase tracking-widest">Our Catalogue</span>
           <h1 className="text-4xl font-extrabold mt-2">Products</h1>
           <p className="text-gray-300 mt-2">Browse our range of industrial electrical products from top brands.</p>
@@ -61,14 +91,14 @@ export default function ProductsPage() {
           ))}
         </div>
 
-        {/* Results count */}
         <p className="text-sm text-gray-400 mb-6">{filtered.length} product{filtered.length !== 1 ? "s" : ""} found</p>
 
-        {/* Grid */}
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {filtered.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <div key={p.id} className="product-card-wrap">
+                <ProductCard product={p} />
+              </div>
             ))}
           </div>
         ) : (
