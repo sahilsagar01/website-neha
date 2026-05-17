@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useToast } from "@/app/components/Toast";
 
 type Product = {
   id: string;
@@ -13,13 +14,18 @@ type Product = {
 };
 
 export default function ProductCard({ product }: { product: Product }) {
+  const { showToast } = useToast();
+
   function handleShare() {
     const url = `${window.location.origin}/products/${product.id}`;
     if (navigator.share) {
-      navigator.share({ title: product.name, url });
+      navigator.share({ title: product.name, url }).catch(() =>
+        showToast("Could not open share dialog.", "error")
+      );
     } else {
-      navigator.clipboard.writeText(url);
-      alert("Product link copied to clipboard!");
+      navigator.clipboard.writeText(url)
+        .then(() => showToast("Product link copied to clipboard!", "success"))
+        .catch(() => showToast("Could not copy link.", "error"));
     }
   }
 

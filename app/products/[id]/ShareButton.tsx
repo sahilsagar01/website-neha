@@ -1,13 +1,19 @@
 "use client";
+import { useToast } from "@/app/components/Toast";
 
 export default function ShareButton({ productName }: { productName: string }) {
+  const { showToast } = useToast();
+
   function handleShare() {
     const url = window.location.href;
     if (navigator.share) {
-      navigator.share({ title: productName, url });
+      navigator.share({ title: productName, url }).catch(() =>
+        showToast("Could not open share dialog.", "error")
+      );
     } else {
-      navigator.clipboard.writeText(url);
-      alert("Product link copied to clipboard!");
+      navigator.clipboard.writeText(url)
+        .then(() => showToast("Product link copied to clipboard!", "success"))
+        .catch(() => showToast("Could not copy link.", "error"));
     }
   }
 

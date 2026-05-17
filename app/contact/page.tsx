@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import emailjs from "@emailjs/browser";
+import { useToast } from "@/app/components/Toast";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -14,7 +15,8 @@ const PUBLIC_KEY = "WdhUke1JK1F8dHKY4";
 function ContactForm() {
   const ref = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const { showToast } = useToast();
 
   useEffect(() => {
     const el = ref.current;
@@ -36,8 +38,10 @@ function ContactForm() {
       await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, PUBLIC_KEY);
       setStatus("sent");
       formRef.current.reset();
+      showToast("Enquiry sent successfully! We'll get back to you within 1 business day.", "success");
     } catch {
-      setStatus("error");
+      setStatus("idle");
+      showToast("Failed to send. Please retry or call us on 080 4123 03616.", "error");
     }
   }
 
@@ -111,21 +115,6 @@ function ContactForm() {
             <textarea name="message" required rows={4} placeholder="Describe your requirement, quantity needed, or any questions..."
               className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#0B9E82] resize-none" />
           </div>
-
-          {status === "error" && (
-            <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-3">
-              <p className="text-red-600 text-sm font-semibold mb-1">Failed to send — please try one of these:</p>
-              <ul className="text-sm text-red-500 space-y-1">
-                <li>→ Click <strong>Send Enquiry</strong> again to retry</li>
-                <li>→ Email us directly at{" "}
-                  <a href="mailto:sales@regencyelectricals.com" className="underline font-semibold">
-                    sales@regencyelectricals.com
-                  </a>
-                </li>
-                <li>→ Call us on <strong>080 4123 03616</strong></li>
-              </ul>
-            </div>
-          )}
 
           <button type="submit" disabled={status === "sending"}
             className="w-full bg-[#0B9E82] text-white font-bold py-3 rounded-full hover:bg-[#364B45] transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2">
