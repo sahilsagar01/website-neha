@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import { useState } from "react";
+import { MapPin, Mail, Phone, Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Products", href: "/products" },
+  { label: "Products Offered", href: "/products" },
   { label: "Services", href: "/services" },
   { label: "Our Partners", href: "/partners" },
   { label: "Contact Us", href: "/contact" },
@@ -18,43 +18,63 @@ export default function Navbar() {
   return (
     <header className="w-full sticky top-0 z-50 shadow-md">
       {/* Top bar */}
-      <div className="bg-[#364B45] text-white text-sm px-4 py-2 hidden md:flex justify-between items-center">
-        <div className="flex gap-6">
-          <span>📍 125, 2nd Main Road, Chamrajpet, Bengaluru - 560018</span>
-          <span>✉ sales@regencyelectricals.com</span>
+      <div className="bg-[#991B1E] text-white text-sm px-4 py-2 hidden md:flex justify-between items-center">
+        <div className="flex gap-6 items-center">
+          <span className="flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5" />
+            42 Rangaswamy Temple Road, Bengaluru - 560053
+          </span>
+          <a href="mailto:Nehamarketingsales03@gmail.com" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
+            <Mail className="w-3.5 h-3.5" />
+            Nehamarketingsales03@gmail.com
+          </a>
         </div>
-        <span>📞 080 4123 03616 / 080 4120 3314</span>
+        <a href="tel:08041221836" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
+          <Phone className="w-3.5 h-3.5" />
+          080 41221836
+        </a>
       </div>
 
       {/* Main nav */}
       <nav className="bg-white px-4 py-3 flex items-center justify-between max-w-7xl mx-auto">
-        <Link href="/">
-          <Image src="/products/regency-logo.png" alt="Regency Electricals" width={120} height={60} className="object-contain h-14 w-auto" />
+        <Link href="/" className="flex items-center gap-2">
+          <div className="w-10 h-10 bg-[#991B1E] rounded-lg flex items-center justify-center flex-shrink-0">
+            <span className="text-white font-extrabold text-sm leading-none">NMA</span>
+          </div>
+          <div className="leading-tight">
+            <div className="font-extrabold text-[#991B1E] text-sm">Neha Marketing</div>
+            <div className="font-semibold text-gray-500 text-xs">Associates</div>
+          </div>
         </Link>
 
-        {/* Desktop links */}
-        <ul className="hidden md:flex gap-6 font-semibold text-[15px] text-gray-700">
+        <ul className="hidden md:flex gap-6 font-semibold text-[14px] text-gray-700">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="hover:text-[#0B9E82] transition-colors">
+              <Link href={l.href} className="hover:text-[#991B1E] transition-colors">
                 {l.label}
               </Link>
             </li>
           ))}
         </ul>
 
-        {/* Mobile hamburger */}
-        <button className="md:hidden text-2xl" onClick={() => setOpen(!open)}>
-          {open ? "✕" : "☰"}
+        <button
+          className="md:hidden text-gray-700"
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
+        >
+          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </nav>
 
-      {/* Mobile menu */}
       {open && (
-        <ul className="md:hidden bg-white border-t px-4 pb-4 flex flex-col gap-3 font-semibold text-gray-700">
+        <ul className="md:hidden bg-white border-t px-4 pb-4 flex flex-col gap-1 font-semibold text-gray-700">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} onClick={() => setOpen(false)} className="block py-2 hover:text-[#0B9E82]">
+              <Link
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="block py-2.5 border-b border-gray-100 hover:text-[#991B1E] transition-colors"
+              >
                 {l.label}
               </Link>
             </li>

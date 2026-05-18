@@ -71,12 +71,12 @@ export default function AnimatedTimeline() {
 
   return (
     <div ref={ref} className="relative pl-8">
-      <div className="timeline-line absolute left-0 top-0 bottom-0 w-0.5 bg-[#0B9E82]" />
+      <div className="timeline-line absolute left-0 top-0 bottom-0 w-0.5 bg-[#991B1E]" />
       <div className="space-y-8">
         {milestones.map((m) => (
           <div key={m.year} className="timeline-item relative">
-            <div className="timeline-dot absolute -left-[2.15rem] w-5 h-5 rounded-full bg-[#0B9E82] border-4 border-white shadow" />
-            <span className="text-[#0B9E82] font-extrabold text-lg">{m.year}</span>
+            <div className="timeline-dot absolute -left-[2.15rem] w-5 h-5 rounded-full bg-[#991B1E] border-4 border-white shadow" />
+            <span className="text-[#991B1E] font-extrabold text-lg">{m.year}</span>
             <p className="text-gray-600 mt-1">{m.text}</p>
           </div>
         ))}

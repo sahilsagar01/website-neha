@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const product = products.find((p) => p.id === id);
   if (!product) return {};
-  return { title: `${product.name} | Regency Electricals`, description: product.description };
+  return { title: `${product.name} | Neha Marketing Associates`, description: product.description };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
@@ -27,11 +27,11 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     <main className="max-w-7xl mx-auto px-4 py-10">
       {/* Breadcrumb */}
       <AnimatedSection type="fadeUp" className="text-sm text-gray-400 mb-6 flex gap-2 items-center flex-wrap">
-        <Link href="/" className="hover:text-[#0B9E82]">Home</Link>
+        <Link href="/" className="hover:text-[#991B1E]">Home</Link>
         <span>/</span>
-        <Link href="/products" className="hover:text-[#0B9E82]">Products</Link>
+        <Link href="/products" className="hover:text-[#991B1E]">Products</Link>
         <span>/</span>
-        <Link href={`/products?category=${encodeURIComponent(product.category)}`} className="hover:text-[#0B9E82]">{product.category}</Link>
+        <Link href={`/products?category=${encodeURIComponent(product.category)}`} className="hover:text-[#991B1E]">{product.category}</Link>
         <span>/</span>
         <span className="text-gray-600">{product.name}</span>
       </AnimatedSection>
@@ -44,7 +44,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
         {/* Details */}
         <AnimatedSection type="fadeRight">
-          <span className="text-[#0B9E82] font-semibold text-sm uppercase tracking-widest">{product.brand}</span>
+          <span className="text-[#991B1E] font-semibold text-sm uppercase tracking-widest">{product.brand}</span>
           <h1 className="text-3xl font-extrabold text-[#232323] mt-1 mb-2">{product.name}</h1>
           <div className="flex items-center gap-3 mb-4">
             <span className={`text-xs font-semibold px-3 py-1 rounded-full ${product.inStock ? "bg-green-100 text-green-700" : "bg-red-100 text-red-600"}`}>
@@ -53,7 +53,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
             <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1 rounded-full">{product.category}</span>
           </div>
           <p className="text-gray-500 text-sm mb-1">SKU: <span className="font-mono text-gray-700">{product.sku}</span></p>
-          <p className="text-3xl font-extrabold text-[#364B45] my-4">{product.price}</p>
+          <p className="text-3xl font-extrabold text-[gray-900] my-4">{product.price}</p>
           <p className="text-gray-600 leading-relaxed mb-6">{product.description}</p>
           <div className="flex flex-wrap gap-2 mb-6">
             {product.tags.map((tag) => (
@@ -61,7 +61,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
             ))}
           </div>
           <div className="flex gap-3 flex-wrap">
-            <Link href="/contact" className="bg-[#0B9E82] text-white font-bold px-6 py-3 rounded-full hover:bg-[#364B45] transition-colors">
+            <Link href="/contact" className="bg-[#991B1E] text-white font-bold px-6 py-3 rounded-full hover:bg-[gray-900] transition-colors">
               Enquire Now
             </Link>
             <ShareButton productName={product.name} />
@@ -100,9 +100,9 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
               <Link key={p.id} href={`/products/${p.id}`} className="related-card bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow p-4 flex flex-col items-center text-center gap-3">
                 <Image src={p.image} alt={p.name} width={120} height={90} className="object-contain h-20" />
                 <div>
-                  <p className="text-xs text-[#0B9E82] font-semibold">{p.brand}</p>
+                  <p className="text-xs text-[#991B1E] font-semibold">{p.brand}</p>
                   <p className="text-sm font-bold text-gray-800 line-clamp-2">{p.name}</p>
-                  <p className="text-[#364B45] font-bold mt-1">{p.price}</p>
+                  <p className="text-[gray-900] font-bold mt-1">{p.price}</p>
                 </div>
               </Link>
             ))}

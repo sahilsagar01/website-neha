@@ -8,8 +8,8 @@ import { ToastProvider } from "./components/Toast";
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Regency Electricals | Industrial Electrical Products",
-  description: "Authorized dealer of Siemens, LAPP, C&S, WAGO, Omron and more. High-quality industrial electrical products in Bengaluru.",
+  title: "Neha Marketing Associates | Agricultural & Industrial Electrical Components",
+  description: "Neha Marketing Associates (NMA) — trusted supplier of high-quality agricultural and industrial electrical components from globally recognized brands. Based in Bengaluru since 1994.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -6,9 +6,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
-  { value: 20, suffix: "+", label: "Years Experience" },
-  { value: 12000, suffix: "+", label: "Products Supplied" },
-  { value: 2450, suffix: "+", label: "Customers Globally" },
+  { value: 30, suffix: "+", label: "Years Experience" },
+  { value: 1994, suffix: "", label: "Founded in Bengaluru" },
+  { value: 100, suffix: "+", label: "Clients Served" },
 ];
 
 export default function StatsCounter() {
