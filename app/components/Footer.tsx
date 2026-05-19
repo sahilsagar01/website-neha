@@ -109,8 +109,8 @@ export default function Footer() {
             </li>
             <li className="flex gap-2 items-center">
               <Mail className="w-4 h-4 flex-shrink-0 text-[#991B1E]" />
-              <a href="mailto:Nehamarketingsales03@gmail.com" className="hover:text-[#991B1E] transition-colors break-all">
-                Nehamarketingsales03@gmail.com
+              <a href="mailto:nehamarketingsales03@gmail.com" className="hover:text-[#991B1E] transition-colors break-all">
+                nehamarketingsales03@gmail.com
               </a>
             </li>
           </ul>

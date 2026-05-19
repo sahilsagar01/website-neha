@@ -5,6 +5,7 @@ export type CatalogPDF = {
 
 export type DealerCatalog = {
   dealerName: string;
+  logoUrl: string;
   pdfs: CatalogPDF[];
 };
 
@@ -12,6 +13,7 @@ export type DealerCatalog = {
 const catalogs: DealerCatalog[] = [
   {
     dealerName: "Bharath Cutler Hammer (BCH)",
+    logoUrl: "/partners/bch-logo.jpg", // replace with actual filename/extension present in public/partners/
     pdfs: [
       // Example — replace fileUrl with actual uploaded PDF paths under /public/catalogs/
       { title: "1111 BCH Contactors Catalogue 2024", fileUrl: "/catalogs/e-Prox-sensors_260519_150818.pdf" },

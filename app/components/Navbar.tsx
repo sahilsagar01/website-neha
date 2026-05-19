@@ -24,9 +24,9 @@ export default function Navbar() {
             <MapPin className="w-3.5 h-3.5" />
             42 Rangaswamy Temple Road, Bengaluru - 560053
           </span>
-          <a href="mailto:Nehamarketingsales03@gmail.com" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
+          <a href="mailto:nehamarketingsales03@gmail.com" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
             <Mail className="w-3.5 h-3.5" />
-            Nehamarketingsales03@gmail.com
+            nehamarketingsales03@gmail.com
           </a>
         </div>
         <a href="tel:08041221836" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">

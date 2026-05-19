@@ -92,7 +92,7 @@ function ContactForm() {
           <h3 className="text-xl font-extrabold text-green-800 mb-2">Enquiry Sent!</h3>
           <p className="text-green-700 text-sm mb-6">
             Thank you for reaching out. Our team will get back to you shortly at{" "}
-            <strong>Nehamarketingsales03@gmail.com</strong>.
+            <strong>nehamarketingsales03@gmail.com</strong>.
           </p>
           <button
             onClick={() => setStatus("idle")}
@@ -242,10 +242,10 @@ export default function ContactPage() {
       label: "Email",
       content: (
         <a
-          href="mailto:Nehamarketingsales03@gmail.com"
+          href="mailto:nehamarketingsales03@gmail.com"
           className="text-[#991B1E] text-sm hover:underline mt-0.5 block break-all"
         >
-          Nehamarketingsales03@gmail.com
+          nehamarketingsales03@gmail.com
         </a>
       ),
     },
@@ -333,10 +333,10 @@ export default function ContactPage() {
               <div className="flex gap-3 items-center">
                 <Mail className="w-5 h-5 text-[#991B1E] flex-shrink-0" />
                 <a
-                  href="mailto:Nehamarketingsales03@gmail.com"
+                  href="mailto:nehamarketingsales03@gmail.com"
                   className="text-gray-700 hover:text-[#991B1E] transition-colors break-all text-sm"
                 >
-                  Nehamarketingsales03@gmail.com
+                  nehamarketingsales03@gmail.com
                 </a>
               </div>
             </div>

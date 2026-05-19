@@ -15,9 +15,21 @@ function DealerSection({ dealer }: { dealer: DealerCatalog }) {
         aria-expanded={open}
       >
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#991B1E]/10 rounded-lg flex items-center justify-center">
-            <FileText className="w-5 h-5 text-[#991B1E]" />
-          </div>
+          {/* logo (if provided) or icon fallback */}
+          {dealer.logoUrl ? (
+            <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center overflow-hidden border border-gray-100">
+              <img
+                src={dealer.logoUrl}
+                alt={`${dealer.dealerName} logo`}
+                className="w-full h-full object-contain"
+              />
+            </div>
+          ) : (
+            <div className="w-10 h-10 bg-[#991B1E]/10 rounded-lg flex items-center justify-center">
+              <FileText className="w-5 h-5 text-[#991B1E]" />
+            </div>
+          )}
+
           <div className="text-left">
             <h3 className="font-extrabold text-gray-900">{dealer.dealerName}</h3>
             <p className="text-xs text-gray-400">
