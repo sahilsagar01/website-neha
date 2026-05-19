@@ -25,15 +25,54 @@ function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const { showToast } = useToast();
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setStatus("sending");
-    // Replace with your email service integration (e.g. EmailJS)
-    await new Promise((r) => setTimeout(r, 1000));
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+
+  setStatus("sending");
+
+  try {
+    const formData = new FormData(e.currentTarget);
+
+    const payload = {
+      name: formData.get("name"),
+      phone: formData.get("phone"),
+      email: formData.get("email"),
+      company: formData.get("company"),
+      source: formData.get("source"),
+      message: formData.get("message"),
+    };
+
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed");
+    }
+
     setStatus("sent");
+
     formRef.current?.reset();
-    showToast("Enquiry sent! We'll get back to you shortly.", "success");
+
+    showToast(
+      "Enquiry sent! We'll get back to you shortly.",
+      "success"
+    );
+  } catch (error) {
+    console.error(error);
+
+    showToast(
+      "Something went wrong. Please try again.",
+      "error"
+    );
+
+    setStatus("idle");
   }
+}
 
   const inputCls =
     "w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#991B1E] transition-colors";
