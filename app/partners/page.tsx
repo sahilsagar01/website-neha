@@ -17,15 +17,10 @@ const bchProducts = [
 ];
 
 const upcomingPartners = [
-  { name: "Siemens",        logo: "/products/siemens-logo.png",     category: "Automation & Switchgear" },
-  { name: "LAPP",           logo: "/products/lapp-logo.png",        category: "Cables & Connectivity" },
-  { name: "C&S Electricals",logo: "/products/cs-logo.png",          category: "Circuit Protection" },
-  { name: "ABB",            logo: "/products/abb-logo.png",         category: "Drives & Switchgear" },
-  { name: "Omron",          logo: "/products/omron-logo.png",       category: "Sensors & Safety" },
-  { name: "WAGO",           logo: "/products/wago-logo.png",        category: "Terminal Blocks" },
-  { name: "OBO Bettermann", logo: "/products/obo-logo.png",         category: "Cable Management" },
-  { name: "Connectwell",    logo: "/products/connectwell-logo.png", category: "Terminal Blocks" },
-  { name: "Elmeasure",      logo: "/products/elmeasure-logo.png",   category: "Meters & Measurement" },
+  { name: "Siemens",         logo: "/products/siemens-logo.png", category: "Automation & Switchgear" },
+  { name: "LAPP",            logo: "/products/lapp-logo.png",    category: "Cables & Connectivity" },
+  { name: "C&S Electricals", logo: "/products/cs-logo.png",      category: "Circuit Protection" },
+  { name: "ABB",             logo: "/products/abb-logo.png",     category: "Drives & Switchgear" },
 ];
 
 export default function PartnersPage() {
@@ -161,7 +156,7 @@ export default function PartnersPage() {
             type="scaleIn"
             stagger={0.07}
             childSelector=".upcoming-card"
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5"
           >
             {upcomingPartners.map((p) => (
               <div

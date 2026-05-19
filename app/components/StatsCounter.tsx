@@ -6,9 +6,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
-  { value: 30, suffix: "+", label: "Years Experience" },
-  { value: 1994, suffix: "", label: "Founded in Bengaluru" },
-  { value: 100, suffix: "+", label: "Clients Served" },
+  { value: 30,   suffix: "+", label: "Years Experience",    noFormat: false },
+  { value: 1994, suffix: "",  label: "Founded in Bengaluru", noFormat: true  },
+  { value: 100,  suffix: "+", label: "Clients Served",       noFormat: false },
 ];
 
 export default function StatsCounter() {
@@ -43,8 +43,7 @@ export default function StatsCounter() {
           delay: i * 0.15,
           scrollTrigger: { trigger: el, start: "top 88%" },
           onUpdate() {
-            const formatted =
-              target >= 1000
+            const formatted = (!stats[i].noFormat && target >= 1000)
                 ? Math.round(obj.val).toLocaleString()
                 : Math.round(obj.val).toString();
             counter.textContent = formatted + stats[i].suffix;
